@@ -37,7 +37,7 @@
 
 
 
-**# Endpoint 2: Revenue Breakdown **
+# **Endpoint 2: Revenue Breakdown **
 ## GET /api/revenue/breakdown
 
 ## This endpoint returns a detailed list of all donations along with their:
