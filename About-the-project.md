@@ -30,4 +30,15 @@
 ### All development was done using Visual Studio Code, which supported live testing and debugging for rapid development.
 
 
-**You can read more details about each part of the system using the following links:**
+# You can read more details about each part of the system using the following links:
+* [Authentication-System-&-Roles](Authentication-System-&-Roles)
+* [Orphans-Management](Orphans-Management)
+* [Donation-System](Donations-System)
+* [Volunteer-System](Volunteer-System)
+* [Trust-system](Trust-system)
+* [Revenue-system](Revenue-system)
+* [Logistics-&-Material-Requests](Logistics-&-Material-Requests)
+* [Notifications-System](Notifications-System)
+* [Database-Schema](Database-Schema)
+* [Emergency-Campaigns](Emergency-Campaigns)
+* [Payments-System](Payments-System)
