@@ -1,16 +1,16 @@
 # About the Project
 
-### HopeConnect is a full-stack backend system designed to support orphans in Gaza through a secure, modular, and scalable platform. It was built as a ###university graduation project but driven by a deeper humanitarian purpose: to facilitate transparent donation flows, enable volunteer engagement, and ###streamline services for vulnerable children.
+### HopeConnect is a full-stack backend system designed to support orphans in Gaza through a secure, modular, and scalable platform. It was built as a university graduation project but driven by a deeper humanitarian purpose: to facilitate transparent donation flows, enable volunteer engagement, and streamline services for vulnerable children.
 
-### This system was developed with a strong focus on real-world impact, transparency, and security — making it not just a course project, but a ###meaningful contribution toward humanitarian support.
+### This system was developed with a strong focus on real-world impact, transparency, and security — making it not just a course project, but a meaningful contribution toward humanitarian support.
 
 # Objectives
-### *  Provide a secure platform to manage orphans’ data.
-### *  Enable donors to contribute transparently and track their donation history.
-### *  Allow volunteers to register, manage their profiles, and match with services.
-### *  Maintain integrity and trust using verifiable admin actions.
-### *  Notify users with relevant updates and actions.
-### *  Handle material requests through a structured logistics system.
+### -  Provide a secure platform to manage orphans’ data.
+### -  Enable donors to contribute transparently and track their donation history.
+### -  Allow volunteers to register, manage their profiles, and match with services.
+### -  Maintain integrity and trust using verifiable admin actions.
+### -  Notify users with relevant updates and actions.
+### -  Handle material requests through a structured logistics system.
 
 # Technologies Used
 ### Each tool and library below was selected to match the system’s modular structure, security needs, and real-time demands:
