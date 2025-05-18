@@ -14,10 +14,10 @@
 
 
 **# Folder Structure**
-controllers/paymentController.js
-models/payment.js
-routes/paymentRoutes.js
-middlewares/authMiddleware.js
+## controllers/paymentController.js
+## models/payment.js
+## routes/paymentRoutes.js
+## middlewares/authMiddleware.js
 
 # Create-intent
 POST /api/payments/create-intent
