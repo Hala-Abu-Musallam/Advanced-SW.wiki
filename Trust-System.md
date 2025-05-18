@@ -1,6 +1,6 @@
-**# Trust System**
-## The Trust & Transparency module ensures openness and credibility within the HopeConnect platform by allowing administrators to publish public reports, statistics, and transparency updates. This helps users and donors remain informed about the organization's efforts and outcomes.
-##  Administrators can post, edit, and delete transparency content such as reports, financial summaries, and campaign progress. All transparency data is stored in a database and is retrievable via public APIs to be displayed on the frontend.
+# Trust System
+### The Trust & Transparency module ensures openness and credibility within the HopeConnect platform by allowing administrators to publish public ### reports, statistics, and transparency updates. This helps users and donors remain informed about the organization's efforts and outcomes.
+###  Administrators can post, edit, and delete transparency content such as reports, financial summaries, and campaign progress. All transparency data is ### stored in a database and is retrievable via public APIs to be displayed on the frontend.
 
 # Features
 ## Admins can create new transparency entries.
