@@ -8,7 +8,7 @@
 ### 5-[Volunteer-System](Volunteer-System)
 ### 6-[Trust-system](Trust-system)
 ### 7-[Revenue-system](Revenue-system)
-### 8-[Logistics & Material Requests](Logistics & Material Requests)
+### 8-[Logistics-&-Material-Requests](Logistics-&-Material-Requests)
 ### 9-[Notifications-System](Notifications-System)
 ### 10-System Architecture
 ### 11-Database Schema
