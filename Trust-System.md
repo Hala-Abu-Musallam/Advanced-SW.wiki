@@ -1,6 +1,6 @@
 # Trust System
-### The Trust & Transparency module ensures openness and credibility within the HopeConnect platform by allowing administrators to publish public ### reports, statistics, and transparency updates. This helps users and donors remain informed about the organization's efforts and outcomes.
-###  Administrators can post, edit, and delete transparency content such as reports, financial summaries, and campaign progress. All transparency data is ### stored in a database and is retrievable via public APIs to be displayed on the frontend.
+The Trust & Transparency module ensures openness and credibility within the HopeConnect platform by allowing administrators to publish public  reports, statistics, and transparency updates. This helps users and donors remain informed about the organization's efforts and outcomes.
+Administrators can post, edit, and delete transparency content such as reports, financial summaries, and campaign progress. All transparency data is  stored in a database and is retrievable via public APIs to be displayed on the frontend.
 
 # Features
 ## Admins can create new transparency entries.
@@ -38,36 +38,36 @@
   `"content": "In 2024, we received 0,000 from 120 donors..."`
 `}`
 ### Expected Response:
-### `{`
-###   `"message": "Trust entry created successfully",`
-###   `"trust": {`
-###     `"id": 1,`
-###     `"title": "2024 Donation Report"`
-###   `}`
-### `}`
+ `{`
+   `"message": "Trust entry created successfully",`
+   `"trust": {`
+     `"id": 1,`
+     `"title": "2024 Donation Report"`
+   `}`
+ `}`
 
 ## Get All Entries
 ### GET /api/trust
 ### Publicly accessible
 ### Returns a list of all published transparency entries
 ### Example Response:
-### `[`
-###   `{`
-###     `"id": 1,`
-###     `"title": "2024 Donation Report",`
-###     `"description": "Summary of donations for 2024",`
-###     `"content": "In 2024, we received 0,000..."`
-###   `}`
-### `]`
+ `[`
+   `{`
+     `"id": 1,`
+     `"title": "2024 Donation Report",`
+     `"description": "Summary of donations for 2024",`
+     `"content": "In 2024, we received 0,000..."`
+   `}`
+ `]`
 
 ## Update Entry
 ### PUT /api/trust/:id
 ### Requires: Admin role
 ### Used to update the title, description, or content of an entry
 ### Example:
-### `{`
-###   `"title": "Updated Report Title"`
-### `}`
+ `{`
+   `"title": "Updated Report Title"`
+ `}`
 
 ## Delete Entry
 ### DELETE /api/trust/:id
