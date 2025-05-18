@@ -2,11 +2,11 @@
 ## This module manages all volunteer-related functionality within the HopeConnect platform. Volunteers are essential actors in supporting orphans and executing humanitarian efforts. This module allows users with the "volunteer" role to register, manage their profiles, and be matched with relevant service activities.
 
 # Features Supported:
-## Users with the volunteer role can:
-## Register as volunteers.
-## Create and update their volunteer profile.
-## View their assigned services or campaigns.
-## Get matched with active volunteer opportunities.
+### Users with the volunteer role can:
+### Register as volunteers.
+### Create and update their volunteer profile.
+### View their assigned services or campaigns.
+### Get matched with active volunteer opportunities.
 
 # How It Works:
 * A user registers with the role name "volunteer".
