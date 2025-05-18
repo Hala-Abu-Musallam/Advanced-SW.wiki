@@ -22,14 +22,14 @@
 ## Authenticated orphanages can add orphans:
 ## POST /api/orphans
 ## Body:
-## {
-##   "fullName": "IsraaSalman",
-##   "age": 9,
-##   "gender": "Female",
-##   "educationStatus": "In university",
-##   "healthCondition": "Good",
-##   "image": "https://example.com/image.jpg"
-## }
+`## {`
+`##   "fullName": "IsraaSalman",`
+`##   "age": 9,`
+`##   "gender": "Female",`
+`##   "educationStatus": "In university",`
+`##   "healthCondition": "Good",`
+`##   "image": "https://example.com/image.jpg"`
+`## }`
 
 ## View Orphans
 ## Public users or donors can view a list of all orphans via:
@@ -39,14 +39,14 @@
 ## Update Orphan Details
 ## PUT /api/orphans/:id
 ## Body:
-## {
-##   "fullName": "IsraaSalman",
-##   "age": 10,
-##   "gender": "Female",
-##   "educationStatus": "Out of School",
-##   "healthCondition": "Weak",
-##   "image": "https://example.com/updated-image.jpg"
-## }
+`## {`
+`##   "fullName": "IsraaSalman",`
+`##   "age": 10,`
+`##   "gender": "Female",`
+`##   "educationStatus": "Out of School",`
+`##   "healthCondition": "Weak",`
+`##   "image": "https://example.com/updated-image.jpg"`
+`## }`
 ## This also updates sponsorship status in the system.
 
 ## Delete Orphan Profile
