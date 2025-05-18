@@ -6,9 +6,10 @@
 ###  3-Orphans Management
 ###  4-Donations System
 ###  5-Volunteer System
-###  6-Trust & Transparency (Revenue)
-###  7-Logistics & Material Requests
-###  8-Notifications System
-###  9-System Architecture
-###  10-Database Schema
-###  11-Testing
+###  6-Trust system
+###  7- Revenue system
+###  8-Logistics & Material Requests
+###  9-Notifications System
+###  10-System Architecture
+###  11-Database Schema
+###  12-Testing
