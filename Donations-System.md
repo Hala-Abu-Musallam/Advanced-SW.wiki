@@ -4,11 +4,13 @@
 
 
 # **What It Supports**
-## -Monetary donations: Donors can enter amount, currency, and notes.
-## -Goods donations: Donors can describe items and estimated value.
-## -Admins can approve, reject, or mark donations as delivered.
-## -Donations can be linked to emergency campaigns.
-## -Donors can view their personal donation history.
+## -Create a donation (type, amount, category)
+## -Track donation status (pending, approved, rejected, etc.)
+## -View donations for each user (donor) or all (admin)
+## -Statuses are updated by admin manually
+## -Platform may later calculate revenue using platform fees (see Revenue System)
+
+
 
 # **Key Files**
 ## -donationcontroller.js → Contains the logic to create, view, update, and delete donations.
@@ -27,28 +29,22 @@
 
 
 # **Creating a Donation**
+## Only authenticated users with the "donor" role can create donations.
 ## POST /api/donations
 
-## Monetary donation example:
-
+## Expected request body:
 ### `{`
 ### `"type": "monetary",`
 ### `"amount": 100,`
-### `"currency": "USD",`
-### `"notes": "For Ramadan campaign",`
-### `"campaign_id": 2`
+### `"category": "general"`
 ### `}`
 
-## Goods donation example:
+## -type: The donation type (e.g., monetary or goods)
+## -amount: The numeric value of the donation (required)
+## -category: A string to classify the donation (e.g., “general”, “urgent”)
 
-### `{`
-### `"type": "goods",`
-### `"description": "10 jackets and 5 blankets",`
-### `"estimated_value": 300,`
-### `"notes": "Winter items"`
-### `}`
+## Note: user_id is automatically retrieved from the token. You don’t need to send it.
 
-## The donation will be saved as pending by default and requires admin approval.
 
 
 # **Viewing Donations**
