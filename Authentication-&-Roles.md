@@ -1,10 +1,10 @@
-**Authentication & Roles**
-This module is responsible for handling:
--User registration and login
--JWT-based authentication
--Role-based authorization (admin, donor, volunteer)
--Securing protected routes using middleware
-All users must log in to access the system. After login, a JWT token is returned and used to authorize requests.
+# **Authentication & Roles**
+## This module is responsible for handling:
+### -User registration and login
+### -JWT-based authentication
+### -Role-based authorization (admin, donor, volunteer)
+### -Securing protected routes using middleware
+## All users must log in to access the system. After login, a JWT token is returned and used to authorize requests.
 
 **Supported User Roles**
 -Admin: Has full access to manage users, orphans, donations, and other modules.
