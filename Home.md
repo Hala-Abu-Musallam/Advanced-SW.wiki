@@ -3,7 +3,7 @@
 ##  Table of Contents:
 ### 1-About the project
 ### 2-[Authentication-System-&-Roles](Authentication-System-&-Roles)
-### 3-[Orphans Management](Orphans Management)
+### 3-[Orphans-Management](Orphans-Management)
 ### 4-[Donation-System](Donations-System)
 ### 5-[Volunteer-System](Volunteer-System)
 ### 6-[Trust-system](Trust-system)
@@ -12,5 +12,5 @@
 ### 9-[Notifications-System](Notifications-System)
 ### 10-System Architecture
 ### 11-Database Schema
-### 12-[Emergency Campaigns](Emergency Campaigns)
-### 13-[Payments System](Payments System)
+### 12-[Emergency-Campaigns](Emergency-Campaigns)
+### 13-[Payments-System](Payments-System)
