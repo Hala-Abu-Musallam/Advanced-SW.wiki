@@ -10,7 +10,6 @@
 ### 7-[Revenue-system](Revenue-system)
 ### 8-[Logistics-&-Material-Requests](Logistics-&-Material-Requests)
 ### 9-[Notifications-System](Notifications-System)
-### 10-System Architecture
-### 11-[Database-Schema](Database-Schema)
-### 12-[Emergency-Campaigns](Emergency-Campaigns)
-### 13-[Payments-System](Payments-System)
+### 10-[Database-Schema](Database-Schema)
+### 11-[Emergency-Campaigns](Emergency-Campaigns)
+### 12-[Payments-System](Payments-System)
