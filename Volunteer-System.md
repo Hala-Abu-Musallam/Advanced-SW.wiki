@@ -1,7 +1,7 @@
 # **Volunteer System**
 ## This module manages all volunteer-related functionality within the HopeConnect platform. Volunteers are essential actors in supporting orphans and executing humanitarian efforts. This module allows users with the "volunteer" role to register, manage their profiles, and be matched with relevant service activities.
 
-**# Features Supported:**
+# ** Features Supported:**
 ## Users with the volunteer role can:
 ## Register as volunteers.
 ## Create and update their volunteer profile.
@@ -25,7 +25,7 @@
 ## models/userRole.js:
 ### Used inside the controller to verify that a user has the "volunteer" role before allowing access to volunteer-related operations.
 
-**# API Endpoints**
+# ** API Endpoints**
 ## Create Volunteer Profile
 ### Method: POST
 ### Endpoint: /api/volunteers/create
