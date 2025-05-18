@@ -3,7 +3,7 @@
 ##  Table of Contents:
 ###  1-About the project
 ###  2-Authentication System and Roles
-###  3-Orphans & Orphanages Management
+###  3-Orphans Management
 ###  4-Donations System
 ###  5-Volunteer System
 ###  6-Trust & Transparency (Revenue)
