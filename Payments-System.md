@@ -4,13 +4,13 @@
 
 
 **# Key Features**
-## One-time and recurring donations**
-## Payments for orphan sponsorships**
-## Emergency donations handling**
-## Secure payment processing via Stripe (or placeholder logic)**
-## Donation history per user**
-## Linking payments to specific orphans, campaigns, or causes**
-## Admin analytics for donation monitoring**
+## One-time and recurring donations
+## Payments for orphan sponsorships
+## Emergency donations handling
+## Secure payment processing via Stripe (or placeholder logic)
+## Donation history per user
+## Linking payments to specific orphans, campaigns, or causes
+## Admin analytics for donation monitoring
 
 
 ## **# Folder Structure**
