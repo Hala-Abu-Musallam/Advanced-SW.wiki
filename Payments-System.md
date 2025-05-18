@@ -4,20 +4,20 @@
 
 
 **# Key Features**
-## One-time and recurring donations
-## Payments for orphan sponsorships
-## Emergency donations handling
-## Secure payment processing via Stripe (or placeholder logic)
-## Donation history per user
-## Linking payments to specific orphans, campaigns, or causes
-## Admin analytics for donation monitoring
+One-time and recurring donations
+Payments for orphan sponsorships
+Emergency donations handling
+Secure payment processing via Stripe (or placeholder logic)
+Donation history per user
+Linking payments to specific orphans, campaigns, or causes
+Admin analytics for donation monitoring
 
 
-## **# Folder Structure**
-## controllers/paymentController.js
-## models/payment.js
-## routes/paymentRoutes.js
-## middlewares/authMiddleware.js
+**# Folder Structure**
+controllers/paymentController.js
+models/payment.js
+routes/paymentRoutes.js
+middlewares/authMiddleware.js
 
 # Create-intent
 POST /api/payments/create-intent
