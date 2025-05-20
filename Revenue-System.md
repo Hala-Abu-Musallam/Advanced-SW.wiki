@@ -1,79 +1,68 @@
 # **Revenue System**
-## This module is responsible for calculating how much revenue the platform has generated from donations. The revenue is derived from a fixed percentage (2%) taken from each monetary donation as a platform fee.
-
-## The purpose of this feature is to give administrators insight into the system's sustainability and financial performance.
-
+## The Revenue System is responsible for calculating and reporting platform revenue generated from donations.
+## It is accessible only by users with the admin role.
 
 
-# ** What It Does**
-## -It sums up the total amount of all donations stored in the database.
-## -It also sums up all the platform fees collected from those donations.
-## -An optional breakdown route allows admins to see each donation’s platform_fee and related info.
-
-## This module does not charge or deduct fees itself — it only reports the already stored values from the platform_fee field in the donations table.
-
+# **What It Does**
+-Automatically calculates 2% platform fee from each donation using a Sequelize hook.
+-Provides endpoints to:
+-View the total donation amount and total revenue
+-View a breakdown of all donations including platform fees
 
 
-
-# # **Endpoint 1: Total Revenue Summary**
-## GET /api/revenue
-
-## This endpoint returns:
-## -The sum of all donations
-## -The sum of all platform fees
-## -The applied platform fee rate (currently 2%)
-
-## Example response:
-
-### `{`
-### `"success": true,`
-### `"message": "Platform revenue calculated successfully.",`
-### `"total_donations_amount": "12500.00",`
-### `"total_platform_revenue": "250.00",`
-### `"fee_rate": "2%"`
-### `}`
-
-## This helps admins understand the platform’s current income from donation activity.
+# **Key Files**
+## -donations.js: Donation model that includes a platform_fee field and a beforeCreate hook to calculate 2%
+## -revenuecontroller.js: Contains logic for aggregating total revenue and listing donation breakdowns
+## -revenueroutes.js: Defines admin-only routes to access revenue data
 
 
 
-# **Endpoint 2: Revenue Breakdown **
-## GET /api/revenue/breakdown
-
-## This endpoint returns a detailed list of all donations along with their:
-### -amount
-### -platform_fee
-### -category (monetary or goods)
-### -creation date
-
-**## Example response:**
-
-### `{`
-### `"success": true,`
-### `"data": [`
-### `{`
-### `"id": 1,`
-### `"amount": 100,`
-### `"platform_fee": 2,`
-### `"category": "monetary",`
-### `"created_at": "2025-05-17T14:22:11.000Z"`
-### `},`
-### `{`
-### `"id": 2,`
-### `"amount": 150,`
-### `"platform_fee": 3,`
-### `"category": "goods",`
-### `"created_at": "2025-05-17T15:00:00.000Z"`
-### `}`
-### `]`
-### `}`
-
-### This route is useful for building dashboards or visualizing donations over time.
+# **How Revenue Is Calculated**
+## -Every time a donation is created using Donation.create(...), a beforeCreate hook calculates:
+## -platform_fee = amount * 0.02
+## -The calculated fee is stored in the platform_fee column in the donations table
 
 
 
-**# Access**
-## These endpoints should be restricted to Admin users only, as they expose financial metrics related to the platform’s performance.
+# **Revenue Endpoints (Admin Only)**
+## 1. Get Total Revenue
+### Route: GET /api/info/revenue/total
+### Role: admin
+
+### Returns the total amount donated, total platform revenue collected, and the fee rate (2%).
+
+### Example response:
+#### `{`
+####   `"success": true,`
+####   `"message": "Platform revenue calculated successfully.",`
+####   `"total_donations_amount": "1000.00",`
+####   `"total_platform_revenue": "20.00",`
+####   `"fee_rate": "2%"`
+#### `}`
+
+
+
+## **2. Get Revenue Breakdown**
+### Route: GET /api/info/revenue/breakdown
+### Role: admin
+
+### Returns a list of all donations with details about platform fees.
+
+### Example response:
+
+#### `{`
+####   `"success": true,`
+####   `"data": [`
+####     `{`
+####       `"id": 1,`
+####       `"amount": 200,`
+####       `"platform_fee": 4,`
+####       `"category": "medical",`
+####       `"created_at": "2025-05-20T12:00:00.000Z"`
+####     `}`
+####   `]`
+#### `}`
+
 
 
 
