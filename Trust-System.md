@@ -1,10 +1,10 @@
-## Trust & Transparency Module
+##  Trust & Transparency Module
 
 This module ensures openness and credibility within the **HopeConnect** platform by verifying NGOs through external APIs and allowing users to submit reviews for verified NGOs. All data is stored securely in a MySQL database using Sequelize ORM.
 
 
 
-###  Features
+### Features
 
 -  Verify NGOs using external trusted data sources.
 -  Submit reviews with ratings and comments for verified NGOs.
@@ -52,7 +52,7 @@ This module ensures openness and credibility within the **HopeConnect** platform
 
 
 
-### API Endpoints
+###  API Endpoints
 
 All endpoints are available under `/api/trust`.
 
@@ -64,7 +64,7 @@ Searches and verifies the NGO name using external API.
 **GET** `/api/trust/all-ngos`  
 Returns a list of all NGOs along with their associated reviews.
 
-#### Add Review  
+####  Add Review  
 **POST** `/api/trust/review`  
 Add a new review to a verified NGO.  
 **Request Body:**
@@ -75,24 +75,3 @@ Add a new review to a verified NGO.
   "rating": 4,
   "comment": "Very trustworthy organization"
 }
- Get Reviews for NGO
-GET /api/trust/reviews/:trustId
-Returns all reviews for a specific NGO.
-
- Update Review
-PUT /api/trust/review/:id
-Update a specific review.
-Request Body:
-
-`{`
-  `"userName": "Sarah A.",`
-  `"rating": 5,`
-  `"comment": "Updated feedback after second interaction"`
-`}`
-##  Key Files
-## File    	                     Description
-## models/trust.js	                Sequelize model for NGO verification
-## models/review.js                Sequelize model for reviews
-## controllers/trustController.js	Controller logic for all endpoints
-## routes/trustRoutes.js   	Express routes for the trust system
-
