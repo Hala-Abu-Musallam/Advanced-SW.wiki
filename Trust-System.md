@@ -1,83 +1,101 @@
-# Trust System
-The Trust & Transparency module ensures openness and credibility within the HopeConnect platform by allowing administrators to publish public  reports, statistics, and transparency updates. This helps users and donors remain informed about the organization's efforts and outcomes.
-Administrators can post, edit, and delete transparency content such as reports, financial summaries, and campaign progress. All transparency data is  stored in a database and is retrievable via public APIs to be displayed on the frontend.
+## Trust & Transparency Module
 
-# Features
-## Admins can create new transparency entries.
-## Each entry contains a title, description, and content.
-## Transparency data is stored in a MySQL database using Sequelize.
-## Anyone (even unauthenticated users) can access and view transparency content.
-## Admin-only access for creating, editing, and deleting entries.
+This module ensures openness and credibility within the **HopeConnect** platform by verifying NGOs through external APIs and allowing users to submit reviews for verified NGOs. All data is stored securely in a MySQL database using Sequelize ORM.
 
-# Role Authorization
-## Only users with the Admin role are authorized to:
-### Create new reports
-### Edit existing entries
-### Delete reports
-### Role checks are enforced inside controller logic using the userRole table.
 
-# Database Model
-## Key file: models/trust.js
-## The Sequelize model trust.js includes the following fields:
-### id (INTEGER, primary key)
-### title (STRING) → Title of the report or update
-### description (STRING) → Short description or summary
-### content (TEXT) → Full report or detailed message
-### createdAt / updatedAt → Timestamps
 
-# API Endpoints
-## Key file: routes/trustRoutes.js
-## All routes are under the /api/trust path.
-## Create Transparency Entry
-### POST /api/trust
-### Requires: Admin role
-### Example Request:
-`{`
-  `"title": "2024 Donation Report",`
-  `"description": "Summary of donations for 2024",`
-  `"content": "In 2024, we received 0,000 from 120 donors..."`
-`}`
-### Expected Response:
- `{`
-   `"message": "Trust entry created successfully",`
-   `"trust": {`
-     `"id": 1,`
-     `"title": "2024 Donation Report"`
-   `}`
- `}`
+###  Features
 
-## Get All Entries
-### GET /api/trust
-### Publicly accessible
-### Returns a list of all published transparency entries
-### Example Response:
- `[`
-   `{`
-     `"id": 1,`
-     `"title": "2024 Donation Report",`
-     `"description": "Summary of donations for 2024",`
-     `"content": "In 2024, we received 0,000..."`
-   `}`
- `]`
+-  Verify NGOs using external trusted data sources.
+-  Submit reviews with ratings and comments for verified NGOs.
+-  View all registered NGOs along with user-submitted reviews.
+-  Update existing reviews.
 
-## Update Entry
-### PUT /api/trust/:id
-### Requires: Admin role
-### Used to update the title, description, or content of an entry
-### Example:
- `{`
-   `"title": "Updated Report Title"`
- `}`
 
-## Delete Entry
-### DELETE /api/trust/:id
-### Requires: Admin role
-### Permanently deletes the specified trust entry
 
-# Key Files
-## * models/trust.js → Sequelize model for transparency entries
-## * controllers/trustController.js → Logic for creating, retrieving, updating, and deleting entries
-## * routes/trustRoutes.js → API routes for Trust system
-## * middleware/authMiddleware.js → Validates JWT token
-## * middleware/roleMiddleware.js → Ensures only Admins can create/edit/delete
+###  How It Works
+
+- An NGO can be verified by searching its name through an external API (`jsonplaceholder.typicode.com/users`).
+- If a match is found, the NGO is added (or updated) in the database and marked as `verified`.
+- Each NGO record includes:
+  - `ngoName`
+  - `verified` (boolean)
+  - `source` (API source)
+  - `mission` (short purpose statement)
+  - `url` (organization link)
+- Authenticated users can write reviews on NGOs including:
+  - `userName`
+  - `rating`
+  - `comment`
+
+
+###  Database Models
+
+####  models/trust.js
+
+| Field      | Type      | Description                              |
+|------------|-----------|------------------------------------------|
+| ngoName    | STRING    | The name of the NGO                      |
+| verified   | BOOLEAN   | Indicates if the NGO is verified         |
+| source     | STRING    | Source of verification                   |
+| mission    | TEXT      | Brief description of NGO mission         |
+| url        | STRING    | NGO website or profile link              |
+
+####  models/review.js
+
+| Field      | Type      | Description                              |
+|------------|-----------|------------------------------------------|
+| trustId    | INTEGER   | Foreign key linked to NGO (Trust)        |
+| userName   | STRING    | Name of the reviewer                     |
+| rating     | INTEGER   | Rating value                             |
+| comment    | TEXT      | Review content                           |
+
+
+
+### API Endpoints
+
+All endpoints are available under `/api/trust`.
+
+####  Verify NGO  
+**GET** `/api/trust/verify-ngo?ngoName=example`  
+Searches and verifies the NGO name using external API.
+
+####  Get All NGOs  
+**GET** `/api/trust/all-ngos`  
+Returns a list of all NGOs along with their associated reviews.
+
+#### Add Review  
+**POST** `/api/trust/review`  
+Add a new review to a verified NGO.  
+**Request Body:**
+```json
+{
+  "trustId": 1,
+  "userName": "Sarah",
+  "rating": 4,
+  "comment": "Very trustworthy organization"
+}
+ Get Reviews for NGO
+GET /api/trust/reviews/:trustId
+Returns all reviews for a specific NGO.
+
+ Update Review
+PUT /api/trust/review/:id
+Update a specific review.
+Request Body:
+
+json
+Copy
+Edit
+{
+  "userName": "Sarah A.",
+  "rating": 5,
+  "comment": "Updated feedback after second interaction"
+}
+ Key Files
+File    	                     Description
+models/trust.js	                Sequelize model for NGO verification
+models/review.js                Sequelize model for reviews
+controllers/trustController.js	Controller logic for all endpoints
+routes/trustRoutes.js   	Express routes for the trust system
 
