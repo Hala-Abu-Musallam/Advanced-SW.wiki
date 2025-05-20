@@ -1,95 +1,73 @@
 # **Donations System**
-
-## This module is responsible for handling all types of donations made by users. It supports both monetary donations and goods (like food, clothes, or supplies). The system allows tracking each donation's details, status, and its link to campaigns when applicable.
+## This module handles all donations submitted by users, including their type, amount, category, and status.
+## It supports monetary donations and categorizes them based on purpose. Each donation is associated with a registered donor.
 
 
 # **What It Supports**
-## -Create a donation (type, amount, category)
-## -Track donation status (pending, approved, rejected, etc.)
-## -View donations for each user (donor) or all (admin)
-## -Statuses are updated by admin manually
-## -Platform may later calculate revenue using platform fees (see Revenue System)
+## -Creating a donation (type, amount, category)
+## -Viewing donations per user (donor role)
+## -Admin viewing of all donations
+## -Automatic platform revenue calculation (2%)
+## -Status field (default is pending)
 
 
+#** Key Files**
+## -donationcontroller.js: Logic for creating and retrieving donations
+## -donations.js: Sequelize model defining the schema and 2% fee hook
+## -donationroutes.js: Routes for donor/admin access to donations
+## -revenuecontroller.js: For calculating platform revenue (admin only)
 
-# **Key Files**
-## -donationcontroller.js → Contains the logic to create, view, update, and delete donations.
-## -donations.js → Sequelize model that defines the donation schema.
-## -donationroutes.js → Routes used to access donation APIs.
-## -revenuecontroller.js (optional) → Calculates platform revenue from donations.
+
 
 
 # **How It Works**
-## -Any logged-in user with role donor can create a new donation.
-## -Admins can view all donations, filter by type or status, and update them.
-## -Each donation includes information such as type (money/goods), status, and donor ID.
-## -Donations can be connected to emergency campaigns during creation.
-## -Admins can monitor how much was donated per campaign or user.
+## -Only authenticated users with the donor role can create donations.
+## -Admins can view all donations in the system, including user info.
+## -Each donation includes:
+## -Type (money)
+## -Amount
+## -Category (medical, education, etc.)
+## -Platform fee (calculated automatically)
+## -Status (defaults to pending)
 
 
 
 # **Creating a Donation**
-## Only authenticated users with the "donor" role can create donations.
-## POST /api/donations
+## -Route: POST /api/donations
+## -Role: donor
+## -Example request body:
 
-## Expected request body:
 ### `{`
-### `"type": "monetary",`
-### `"amount": 100,`
-### `"category": "general"`
+###   `"type": "money",`
+###   `"amount": 100,`
+###   `"category": "medical"`
 ### `}`
 
-## -type: The donation type (e.g., monetary or goods)
-## -amount: The numeric value of the donation (required)
-## -category: A string to classify the donation (e.g., “general”, “urgent”)
-
-## Note: user_id is automatically retrieved from the token. You don’t need to send it.
+## -user_id is automatically extracted from the JWT token.
+## -platform_fee is calculated automatically as 2% using a Sequelize hook.
 
 
 
-# **Viewing Donations**
-## Donors can view their personal donations using:
-### GET /api/donations/my
 
-## Admins can see all donations using:
-### GET /api/donations
 
-## You can also get a single donation by ID:
-### GET /api/donations/:id
+# **Viewing Donations (Donor)**
+## -Route: GET /api/donations/my
+## -Role: donor
+## -Returns all donations submitted by the logged-in donor.
 
 
 
-# **Updating a Donation**
-## Admins can update donation status (e.g. approve, reject, delivered):
-### PUT /api/donations/:id
-
-## This route can also be used to add notes or link the donation to a campaign later.
-
-
-
-# **Deleting a Donation**
-## Only admins can delete a donation from the system:
-### DELETE /api/donations/:id
-
-## Use this if a donation was invalid or submitted in error.
+# **Viewing Donations (Admin)**
+## -Route: GET /api/donations/admin
+## -Role: admin
+## -Returns all donations in the system joined with user information.
 
 
 
-**# Donation Status Flow**
-## Every donation has a status field which can be one of:
-
-### -pending → the default state
-### -approved → validated by admin
-### -rejected → not accepted
-### -delivered → for goods
-### -transferred → for monetary donations that reached destination
-
-
-# **Access Control**
--Donors can create and view their donations.
--Admins can view all donations and change statuses.
-
-
+# **Platform Fee (Revenue)**
+## -Calculated in donations.js using a beforeCreate Sequelize hook.
+## -The system stores the fee in the platform_fee column.
+## -The fee is 2% of the donation amount.
 
 
 
