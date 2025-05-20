@@ -1,4 +1,4 @@
-# Logistics & Material Requests System
+# Volunteer Material Requests System
 This module handles the creation and distribution of volunteer opportunities on the HopeConnect platform. When a new volunteer request is created, the system automatically matches it with volunteers based on their skills and sends them notifications.
 
 ## Features
