@@ -1,13 +1,16 @@
 
-**The Payments System handles all financial transactions within the HopeConnect platform, including donations, sponsorship payments, and emergency contributions. It ensures secure, trackable, and transparent processing of every payment made by donors or sponsors.**
-**This module is tightly integrated with the donation, orphan, and campaign systems.**
+# ** The Payments System handles all financial transactions within the HopeConnect platform, including donations, sponsorship payments, and emergency contributions. It ensures secure, trackable, and transparent processing of every payment made by donors or sponsors.**
+
+# **This module is tightly integrated with the donation, orphan, and campaign systems.**
+
+
 
 
 **# Key Features**
 ## One-time and recurring donations
 ## Payments for orphan sponsorships
 ## Emergency donations handling
-## Secure payment processing via Stripe (or placeholder logic)
+## Secure payment processing via Stripe (or placeholder logic in dev)
 ## Donation history per user
 ## Linking payments to specific orphans, campaigns, or causes
 ## Admin analytics for donation monitoring
@@ -31,8 +34,9 @@ Body:
 # Get Payments
 GET /api/payments 
 
-# getpaymentstate
-GET /api/payments/stats
+# delete Payments
+DELETE /api/payments/:id
+
 
 # **Security & Validation**
 ## JWT-based authentication required for donors
