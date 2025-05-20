@@ -23,7 +23,7 @@ Currently, the system supports the following operations:
 
 
 
-## 📁 Key Files
+## Key Files
 
 ### `controllers/volunteerController.js`
 
@@ -62,12 +62,6 @@ This is configured using the `nodemailer` library and environment variables:
 - `MAIL_PASS`
 
 
-
-## Authentication & Authorization
-
-- No JWT or token-based authentication is currently required.
-- No role-based access control is applied yet.
-- All routes are public and unprotected.
 
 
 
