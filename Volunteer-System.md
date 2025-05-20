@@ -1,88 +1,109 @@
-# **Volunteer System**
-## This module manages all volunteer-related functionality within the HopeConnect platform. Volunteers are essential actors in supporting orphans and executing humanitarian efforts. This module allows users with the "volunteer" role to register, manage their profiles, and be matched with relevant service activities.
+# Volunteer System
 
-# Features Supported:
-### Users with the volunteer role can:
-### Register as volunteers.
-### Create and update their volunteer profile.
-### View their assigned services or campaigns.
-### Get matched with active volunteer opportunities.
+This module manages basic volunteer-related functionality within the HopeConnect platform. Volunteers are essential actors in supporting orphans and contributing to humanitarian efforts.
 
-# How It Works:
-* A user registers with the role name "volunteer".
-* Upon successful login, a JWT token is returned and used to authorize requests.
-* Volunteer-specific data (like name, city, phone number, availability) is stored in the volunteer model.
-* Role authorization is handled inside controller logic using the userRole table.
-* Volunteer profile attributes include: Full name,Email,Phone,Skills,Availability,Id (foreign key linking to the user).
 
-# Key Files:
-## controllers/volunteerController.js:
-### Contains the logic to create, update, delete, and retrieve volunteer data from the database. Also handles authorization checks based on user roles.
-## routes/volunteerRoutes.js:
-### Defines all REST API endpoints related to volunteer actions, such as registering, updating profiles, and fetching volunteer information.
-## models/volunteer.js:
-### Sequelize model that defines the structure of the volunteer data in the database, including fields like full_name, skills, availability, phone, and ### userId.
-## models/userRole.js:
-### Used inside the controller to verify that a user has the "volunteer" role before allowing access to volunteer-related operations.
 
-#  API Endpoints:
-## Create Volunteer Profile
-### Method: POST
-### Endpoint: /api/volunteers/create
-### Role: Volunteer
-### Example request:
-`{`
-  `"userId": 10,`
-  `"full_name": "Lina Ahmad",`
-  `"email": "lina@example.com",`
-  `"phone": "0791122334",`
-  `"skills": "Teaching, Organizing Events",`
-  `"availability": true`
-`}`
+##  Features Supported
 
-### Expected response:
-`{`
-  `"message": "Volunteer profile created successfully",`
-  `"volunteer": {`
-    `"id": 3,`
-    `"userId": 10,`
-    `"full_name": "Lina Ahmad",`
-    `"city": "Nablus"`
-  `}`
-`}`
+Currently, the system supports the following operations:
 
-## Update Volunteer Profile
-### Method: PUT
-### Endpoint: /api/volunteers/:id
-### Requires Authentication
-### Example request:
-`{`
-  `"phone": "0788776655",`
-  `"availability": false,`
-  `"skills": "Logistics, Translation"`
-`}`
+- Registering a new volunteer.
+- Automatically sending a welcome email upon registration.
+- Retrieving all registered volunteers.
 
-## Get Volunteer by User ID
-### Method: GET
-### Endpoint: /api/volunteers/by-user/:userId
-### Returns a specific volunteer profile linked to the user ID.
 
-## Get All Volunteers
-### Method: GET
-### Endpoint: /api/volunteers/
-### This endpoint is restricted to Admin users and returns all volunteer profiles.
 
-## Delete Volunteer
-### Method: DELETE
-### Endpoint: /api/volunteers/:id
-### Only Admins can delete volunteer profiles.
+##  How It Works
 
-## Access Control
-### All volunteer-related routes require a valid JWT token passed in the Authorization header.
-### Role verification is handled via controller logic using userRole.
+- A volunteer fills out a registration form.
+- The system stores the volunteer's data in the database using Sequelize.
+- Upon successful registration, a **welcome email** is sent to the volunteer via **Nodemailer**.
+- The data is retrieved using a `GET` request for admin or internal use.
 
-## Example unauthorized access response:
-`{`
-  `"error": "Access Denied: You are not authorized as a volunteer"`
-`}`
 
+
+## 📁 Key Files
+
+### `controllers/volunteerController.js`
+
+- **registerVolunteer(req, res)**  
+  Creates a new volunteer using data from the request body and sends a welcome email.
+
+- **getAllVolunteers(req, res)**  
+  Retrieves all volunteers from the database.
+
+### `routes/volunteerRoutes.js`
+
+Defines the following endpoints:
+- `POST /api/volunteers/` ➝ register a new volunteer  
+- `GET /api/volunteers/` ➝ get a list of all volunteers
+
+### `models/volunteer.js`
+
+Defines the Sequelize model for a volunteer with the following fields:
+- `name` (string, required)
+- `email` (string, unique, required)
+- `phone` (string, required)
+- `skills` (text, required)
+- `availability` (string, required)
+
+> There is no foreign key linking this model to the users table in the current implementation.
+
+
+##  Welcome Email
+
+When a volunteer is registered, an automatic email is sent using Gmail SMTP with the subject:
+
+> “Welcome to HopeConnect 🌟”
+
+This is configured using the `nodemailer` library and environment variables:  
+- `MAIL_USER`  
+- `MAIL_PASS`
+
+
+
+## Authentication & Authorization
+
+- No JWT or token-based authentication is currently required.
+- No role-based access control is applied yet.
+- All routes are public and unprotected.
+
+
+
+##  API Endpoints
+
+| Method | Endpoint             | Description                       |
+|--------|----------------------|-----------------------------------|
+| POST   | `/api/volunteers/`   | Registers a new volunteer         |
+| GET    | `/api/volunteers/`   | Returns all registered volunteers |
+
+
+##  Example Request (POST)
+
+```json
+POST /api/volunteers/
+{
+  "name": "Lina Ahmad",
+  "email": "lina@example.com",
+  "phone": "0791122334",
+  "skills": "Teaching, Organizing Events",
+  "availability": "Weekends"
+}
+```
+
+### Example Response
+
+```json
+{
+  "message": "Volunteer registered successfully",
+  "volunteer": {
+    "id": 3,
+    "name": "Lina Ahmad",
+    "email": "lina@example.com",
+    "phone": "0791122334",
+    "skills": "Teaching, Organizing Events",
+    "availability": "Weekends"
+  }
+}
+```
