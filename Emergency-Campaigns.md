@@ -1,15 +1,14 @@
-# The Emergency Campaigns module allows the platform to respond rapidly to urgent situations — such as war, natural disasters, or critical medical needs — by launching targeted donation drives or urgent resource requests for orphans and orphanages.
+# The Emergency Campaigns Module enables the platform to respond swiftly to crises — such as war, natural disasters, or urgent medical needs — by launching focused donation drives and resource mobilization for orphans and orphanages.
 
-# This feature is especially crucial in areas like Gaza where immediate humanitarian response is essential.
+# This feature is especially vital in regions like Gaza, where rapid humanitarian intervention is critical.
 
 # **Main Features**
 Launch and manage emergency campaigns
-Associate orphans and orphanages to specific campaigns
+Link orphans and orphanages to specific campaigns
 Accept targeted emergency donations
-Tag urgent orphan profiles as “emergency”
-Send out push/email notifications to donors & volunteers
-Track progress and funding status per campaign
-
+Automatically tag urgent orphan profiles as emergency
+Send real-time notifications (email/push) to donors and volunteers
+Track campaign progress and donation status
 
 # **Folder Structure**
 ## models/emergencyCampaign.js
@@ -36,26 +35,15 @@ Body:
   `"description": "Updated description"`
 `}`
 
-# donateToCampaign
-POST/api/emergency/1/donate
-Body:
-`{`
-  `"amount": 50`
-`}`
-
-# deactivateCampaign
-POST/api/emergency/1/deactivate
 
 # Get All Emergency Campaigns
 GET /api/emergency
 
-# ID (Get Single Campaign)
-GET /api/emergency/1
 
 # **Business Logic**
-## Campaigns are time-sensitive and expire after X days
-## Expired campaigns are locked for donation
-## Orphans can be auto-tagged if linked to an emergency orphanage
-## Admins can manually close or archive completed campaigns
+## Campaigns are time-sensitive and expire after a set number of days
+## Expired campaigns are automatically locked for further donations
+## Orphans can be auto-tagged as emergency if linked to a crisis-flagged orphanage
+## Admins can manually deactivate or archive completed campaigns
 
 
