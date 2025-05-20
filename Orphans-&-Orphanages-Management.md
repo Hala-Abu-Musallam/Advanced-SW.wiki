@@ -1,22 +1,22 @@
-# This module is at the heart of HopeConnect. It provides orphanages with the ability to manage orphan profiles and allows donors and volunteers to engage with orphans in need. All actions are permission-controlled to ensure security and authenticity.
+# This module is at the heart of HopeConnect. It empowers orphanages to manage orphan profiles while enabling donors and volunteers to engage with orphans in need. All actions are permission-controlled to ensure security and authenticity.
 
 # **Main Features**
 ## Orphanage registration and authentication
-## CRUD operations for orphan profiles
-## Media upload (image of orphan)
-## Display orphan needs and background
+## Full CRUD operations for orphan profiles
+## Media upload (orphan's image)
+## Display of orphan needs and background information
 ## Orphan status updates (e.g., sponsored, in-need, emergency)
-## Public access to orphan listings (limited info)
+## Public access to limited orphan listings
 
 # **Folder Structure**
 ## Located in:
-## models/orphan.js — Sequelize model for Orphans
-## controllers/orphanController.js
-## routes/orphanRoutes.js
-## middlewares/authMiddleware.js
+## models/orphan.js -Sequelize model for Orphans
+## controllers/orphanController.js -Handles logic for orphan-related requests
+## routes/orphanRoutes.js-Defines API routes for orphan actions
+## middlewares/authMiddleware.jsManages authentication and permission checks
 
 
-# **Orphanage Registration**
+# **API Endpoints**
 
 ## Add Orphan
 ## Authenticated orphanages can add orphans:
@@ -31,10 +31,12 @@
 `##   "image": "https://example.com/image.jpg"`
 `## }`
 
-## View Orphans
-## Public users or donors can view a list of all orphans via:
+## Get All Orphans
 ## GET /api/orphans
 ## Returns a filtered version (no sensitive data).
+
+## Get Orphan by ID
+## GET /api/orphans/:id
 
 ## Update Orphan Details
 ## PUT /api/orphans/:id
@@ -55,8 +57,8 @@
 
 
 # **Media Handling**
-## Image upload is managed via Multer middleware
-## Image URL saved in orphan document
+## Image uploads are handled using Multer
+## Image URLs are saved in the orphan’s database record
 
 # **Business Logic**
 ## Orphan status can be:
