@@ -1,58 +1,78 @@
-# Notifications System
-The Notifications module allows the system to send important updates or alerts to users based on roles or actions. This ensures real-time communication for critical actions like campaign approvals, new donations, request status updates, or volunteer assignments.
+# Notification System
+The Notification System in HopeConnect allows volunteers to receive important updates such as application statuses, event assignments, and reminders. Notifications can be created by the system or admins and are displayed in the user's dashboard.
 
 # Features
-## Admins can create system-wide notifications.
-## Users receive notifications relevant to their role.
-## Notifications include title, message, and recipient user ID.
-## Notifications are stored in a database table and can be displayed on the frontend.
-## Notification delivery may be extended to email or push in future updates.
-
-# How It Works
-## Admin or system event triggers a notification.
-## A notification is stored in the database and assigned to a specific user.
-## Users can fetch their unread notifications through the API.
-## Notifications can be marked as read or deleted.
+## ✓ Volunteers can retrieve their personal notifications.
+## ✓ Each notification contains a message and a read/unread status.
+## ✓ Notifications are linked to specific volunteers via their ID.
+## ✓ Admins or system logic can create notifications.
+## ✓ Volunteers can mark individual notifications as read.
 
 # Database Model
-Key file: models/notification.js
+## Key file: models/notification.js
+## Sequelize model includes:
+- **message** (TEXT): The content of the notification.
+- **is_read** (BOOLEAN): Default is false. Indicates whether the user has read the notification.
+- **volunteer_id** (INTEGER): Foreign key linking to the volunteer who receives the notification.
+- **timestamps**: Disabled (`timestamps: false`).
+- **tableName**: Explicitly set to `'notifications'`.
 
-# Fields:
-## id (INTEGER, primary key)
-## userId (INTEGER, foreign key to User)
-## title (STRING)
-## message (TEXT)
-## isRead (BOOLEAN, default: false)
-## createdAt, updatedAt
+The model includes a `belongsTo` association with the Volunteer model using `volunteer_id`.
 
 # API Endpoints
-Key file: routes/notificationRoutes.js
-All routes under /api/notifications
+## Key file: routes/notificationRoutes.js
+## All routes are under the path `/api/notifications`.
 
-## Create Notification
-### POST /api/notifications
-### Admin only
-### Example:
-`{`
-  `"userId": 5,`
-  `"title": "Campaign Approved",`
-  `"message": "Your campaign 'Winter Aid' has been approved."`
-`}`
+### Create Notification
+- **POST /api/notifications**
+- **Request Body**:
+```json
+{
+  "message": "You have been assigned to Event #5.",
+  "volunteer_id": 3
+}
+```
+- **Response**:
+```json
+{
+  "id": 1,
+  "message": "You have been assigned to Event #5.",
+  "is_read": false,
+  "volunteer_id": 3
+}
+```
 
-## Get Notifications
-### GET /api/notifications/:userId
-### Accessible to user with matching userId
 
-## Mark as Read
-### PATCH /api/notifications/:id
-### Updates isRead status
-`{`
-  `"isRead": true`
-`}`
+
+###  Get Volunteer Notifications
+- **GET /api/notifications/:volunteerId**
+- **Returns**: All notifications for the specified volunteer.
+- **Response**:
+```json
+[
+  {
+    "id": 1,
+    "message": "You have been assigned to Event #5.",
+    "is_read": false,
+    "volunteer_id": 3
+  }
+]
+```
+
+
+
+###  Mark Notification as Read
+- **PUT /api/notifications/:id/read**
+- Marks a single notification as read.
+- **Response**:
+```json
+{
+  "message": "Notification marked as read"
+}
+```
 
 # Key Files
-## * models/notification.js → Sequelize model for notification entries
-## * controllers/notificationController.js → Logic for creating, fetching, and marking notifications
-## * routes/notificationRoutes.js → Routing for notifications
-## * middleware/authMiddleware.js → JWT-based route protection
-## * middleware/roleMiddleware.js → Admin-only for sending notifications
+- **models/notification.js**: Sequelize model for notifications.
+- **controllers/notificationController.js**: Contains logic for creating, retrieving, and updating notifications.
+- **routes/notificationRoutes.js**: Express routes for notification API.
+
