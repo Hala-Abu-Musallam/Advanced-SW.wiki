@@ -84,18 +84,15 @@ PUT /api/trust/review/:id
 Update a specific review.
 Request Body:
 
-json
-Copy
-Edit
-{
-  "userName": "Sarah A.",
-  "rating": 5,
-  "comment": "Updated feedback after second interaction"
-}
-# Key Files
-#File    	                     Description
-#models/trust.js	                Sequelize model for NGO verification
-#models/review.js                Sequelize model for reviews
-#controllers/trustController.js	Controller logic for all endpoints
-#routes/trustRoutes.js   	Express routes for the trust system
+`{`
+  `"userName": "Sarah A.",`
+  `"rating": 5,`
+  `"comment": "Updated feedback after second interaction"`
+`}`
+##  Key Files
+## File    	                     Description
+## models/trust.js	                Sequelize model for NGO verification
+## models/review.js                Sequelize model for reviews
+## controllers/trustController.js	Controller logic for all endpoints
+## routes/trustRoutes.js   	Express routes for the trust system
 
